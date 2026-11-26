@@ -74,6 +74,38 @@ String mensagemFinal(String nome, int acertos, int total) {
   }
 }
 
+// Pergunta se o jogador quer jogar de novo. Só aceita S ou N.
+bool querJogarNovamente() {
+  while (true) {
+    stdout.write('Quer jogar novamente? (S/N): ');
+    String resposta = (stdin.readLineSync() ?? '').trim().toUpperCase();
+    if (resposta == 'S') {
+      return true;
+    } else if (resposta == 'N') {
+      return false;
+    }
+    print('Digite apenas S para sim ou N para não.');
+  }
+}
+
+// Coloca o jogador no ranking e deixa a lista do maior para o menor placar.
+void adicionarNoRanking(
+    List<Map<String, dynamic>> ranking, String nome, int acertos) {
+  ranking.add({'nome': nome, 'acertos': acertos});
+  ranking.sort((a, b) => b['acertos'].compareTo(a['acertos']));
+}
+
+// Mostra o ranking de todos que jogaram enquanto o programa estava aberto.
+void mostrarRanking(List<Map<String, dynamic>> ranking, int total) {
+  print('');
+  print('🏆 RANKING DA QUADRA 🏆');
+  for (int i = 0; i < ranking.length; i++) {
+    print('${i + 1}º lugar: ${ranking[i]['nome']} - '
+        '${ranking[i]['acertos']} de $total');
+  }
+  print('');
+}
+
 // Devolve o texto completo da alternativa correta, ex: "B) 6".
 String alternativaCorreta(Map<String, dynamic> pergunta) {
   String letra = pergunta['resposta'];
