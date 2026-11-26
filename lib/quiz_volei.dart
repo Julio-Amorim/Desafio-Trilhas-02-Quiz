@@ -54,6 +54,26 @@ String lerResposta() {
   }
 }
 
+// Calcula a porcentagem de acertos (de 0 a 100).
+double calcularPorcentagem(int acertos, int total) {
+  return acertos / total * 100;
+}
+
+// Escolhe a mensagem final de acordo com o desempenho do jogador.
+String mensagemFinal(String nome, int acertos, int total) {
+  double porcentagem = calcularPorcentagem(acertos, total);
+
+  if (porcentagem == 100) {
+    return 'MVP da partida, $nome! Gabaritou, nível seleção! 🏆';
+  } else if (porcentagem >= 70) {
+    return 'Ótimo jogo, $nome! Você está pronto(a) pra entrar em quadra.';
+  } else if (porcentagem >= 40) {
+    return 'Jogo equilibrado, $nome! Dá pra melhorar no próximo set.';
+  } else {
+    return 'Hoje o time perdeu, $nome, mas toda grande equipe começa no banco. Tente de novo!';
+  }
+}
+
 // Devolve o texto completo da alternativa correta, ex: "B) 6".
 String alternativaCorreta(Map<String, dynamic> pergunta) {
   String letra = pergunta['resposta'];

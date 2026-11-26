@@ -24,5 +24,9 @@ void main() {
   }
 
   print('');
-  print('Você acertou $acertos de ${perguntas.length} perguntas.');
+  print('=====================================');
+  print('           FIM DE PARTIDA!');
+  print('=====================================');
+  print('Placar: $acertos de ${perguntas.length} perguntas corretas.');
+  print(mensagemFinal(nome, acertos, perguntas.length));
 }
